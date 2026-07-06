@@ -76,12 +76,6 @@
         "tilemapTile": true,
         "displayName": "TreasureCl"
     },
-    "tile13": {
-        "data": "hwQQABAAAAAAAADMAAAAAAAAYMfMDAAAAABsx3wMAAAAYGxndwwAAMDMx2ZmzAAOwMZnbGZ35g7AfHfHdsfvAGxVd2xm9u7uXFV3Zmb/7u7AfHVnd8fuAGDHZ2Z3d+wOYGbHd2fMAA4AYMx3dwwAAAAAZmd8DAAAAABgZ8YMAAAAAABmAAAAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "Tree"
-    },
     "tile14": {
         "data": "hwQQABAAAAD+///////v/+/////////v/v///////+7v/////////7/MzLzMzMy8//zP//zP/+z//M///M///P/8z//8z//8//zP//zP/+z//M///M//7P/8v//8z//8//zP//zP//zLzMzLzMzLzP7////////+7////////+/v/////////g==",
         "mimeType": "image/x-mkcd-f4",
@@ -94,10 +88,46 @@
         "tilemapTile": true,
         "displayName": "LadderGrass"
     },
+    "tile16": {
+        "data": "hwQQABAAAACwuwu7u7u7C+vuu8zM6867S+S7zMzr7rtLRLvMzOvuC0tEu8zM6+4LS0S7zMzr7gtLRLvLzOvuC0tEzbzM6+4LS0TNvMzr7gtLRLvLzOvuC0tEu8zM6+4LS0S7zMzr7gtLRLvMzOvuC0vku8zM6+67S+67zMzrzruwuwu7u7u7Cw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "TreasureOP"
+    },
+    "tile13": {
+        "data": "hwQQABAAAAAAAADMAAAAAAAAYMfMDAAAAABsx3wMAAAAYGxndwwAAMDMx2ZmzAAOwMZnbGZ35g7AfHfHdsfvAGxVd2xm9u7uXFV3Zmb/7u7AfHVnd8fuAGDHZ2Z3d+wOYGbHd2fMAA4AYMx3dwwAAAAAZmd8DAAAAABgZ8YMAAAAAABmAAAAAA==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "TreeUPW"
+    },
+    "tile17": {
+        "data": "hwQQABAAAAD//////////////2Zm//////92d4Zm////f3d3d4j2//92d3d3h2j//3Z3h4h3aP9vdneIiIiI9m9liIhmhoj2b2WIaGZmiPZvZohoZmaI9v9mEWhmZmj//2YRZWaGaP//b1ZVZmj2////ZmZmZv//////Zmb//////////////w==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "TreeDWW"
+    },
+    "tile18": {
+        "data": "hwQQABAAAAB3J0dC5e7lRHIidyJE4u7uJ0JyIkRC7l4lIiJEJCLu7nVERFQkQuLuckRUVSQi4u5SVVVVRCLkTkRERFVFQuROdyJCRFVEVC5yIkIkVFVVLiJERCJCVUXuIlREQkJVJO5EVUUiQkXiTiJ1RSJEReIudHd0IlRF4k5Ud3dCVO7uTg==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "Lava0"
+    },
+    "tile19": {
+        "data": "hwQQABAAAAD0/0Xy/////08iVSJE///+QkVSL0Ty//9FJFVEJCLv/kRFRFQkQvL+QkRUVSQi8v5CVVVVRCL0TkRERFVFQvRORSJERFVE9C9SIkIkVFVVLyJERCJCVUX/QlREQkJVJP5EVUUiQkXi/kIkRSJERfL/L0RPIlT///9f/////+//Tw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "Lava2"
+    },
+    "tile21": {
+        "data": "hwQQABAAAAD////M/////v//b8fM/P/u//9sx3z8/+7/b2xnd/z/78/Mx2ZmzP/+z8ZnbGZ35u7PfHfHdsfv72xVd2xm9u7uXFV3Zmb/7u7PfHVnd8fu/2/HZ2Z3d+z+b2bHd2fM/+7/b8x3d/z//v//Zmd8/P/u//9vZ8b8/+////9m///v7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "TreeDW"
+    },
     "level1": {
         "id": "level1",
         "mimeType": "application/mkcd-tilemap",
-        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMDAwMDAwMDAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTAxMDEwOTAxMDQwNzA3MDcwNzA3MDUwODA4MGIwMjAyMDIwMjAyMDIwNjA2MDYwNjA2MDYwNjA3MDcwYTA3MDcwNzA3MDcwNzAzMDMwMzAzMDMwMzAzMDMwMzA4MDgwODAzMDMwMzAzMDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAwMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMjIwMDAwMjIyMjIyMjIyMjIyMjIyMg==",
+        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTAxMGIwMTAxMDEwMTAxMDAwMDAwMDAwMDAwMDAwMDAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTAxMDEwYzAxMDQwNzA3MDcwNzA3MDUwODA4MGEwMjAyMDIwMjAyMDIwNjA2MDYwNjA2MDYwNjA3MDcwOTA3MDcwNzA3MDcwNzAzMDMwMzBkMDMwMzAzMDMwMzA4MDgwODAzMGQwMzAzMDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAwMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMjIwMDAwMjIyMjIyMjIyMjIyMjIyMg==",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile1",
@@ -108,16 +138,18 @@
             "myTiles.tile8",
             "myTiles.tile9",
             "myTiles.tile10",
-            "myTiles.tile12",
             "myTiles.tile14",
-            "myTiles.tile15"
+            "myTiles.tile15",
+            "myTiles.tile13",
+            "myTiles.tile16",
+            "myTiles.tile21"
         ],
         "displayName": "level1"
     },
     "level2": {
         "id": "level2",
         "mimeType": "application/mkcd-tilemap",
-        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEwMTA3MDEwODAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTA1MDUwNTA1MDUwNTA1MDUwNTA1MDUwNTBhMDIwMjAyMDYwNjA2MDYwNjA0MDQwNDA0MDQwNDA0MDkwNTA1MDUwNjA2MDYwNjA2MDMwNDA0MDQwNDA0MDQwOTA0MDQwNDA2MDYwNjA2MDYwNjAzMDMwMzA2MDYwNjA2MDMwMzAzMDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAyMDIyMjIyMjAyMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMjIwMDIwMjIwMjAwMDAwMDIyMjIyMjIyMjIyMg==",
+        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEwMTBhMDEwNzAxMDEwMTAwMDEwMTAxMDAwMDAwMDAwMjAyMDIwMjAyMDIwMjAyMGMwMjAyMDIwMTAxMDEwMTA1MDUwNTA1MDUwNTA1MDUwNTA1MDUwNTA5MDIwMjAyMDYwNjA2MDYwNjA0MDQwNDA0MDQwNDA0MDgwNTA1MDUwNjA2MDYwNjBkMDMwNDA0MDQwNDA0MDQwODA0MDQwNDA2MDYwYjA2MDYwNjAzMDMwMzA2MDYwNjA2MDMwYjAzMDYwNjA2MDYwYjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAyMDIyMjIyMjAyMDAwMDAwMDAwMDIyMDAwMDAwMDAwMDAwMDAyMjIwMjIwMDIwMjIwMjAwMjIwMDIwMjIyMjIyMjIyMg==",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile1",
@@ -126,10 +158,13 @@
             "myTiles.tile8",
             "myTiles.tile9",
             "myTiles.tile10",
-            "myTiles.tile12",
             "myTiles.tile13",
             "myTiles.tile14",
-            "myTiles.tile15"
+            "myTiles.tile15",
+            "myTiles.tile16",
+            "myTiles.tile17",
+            "myTiles.tile18",
+            "sprites.builtin.forestTiles5"
         ],
         "displayName": "level2"
     },

@@ -27,16 +27,26 @@ namespace myTiles {
     //% fixedInstance jres blockIdentity=images._tile
     export const tile12 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
-    export const tile13 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
     export const tile14 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile15 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile16 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile13 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile17 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile18 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile19 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile21 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
             case "level1":
-            case "level1":return tiles.createTilemap(hex`10000800000000000000000000000000000000000000000000000000000000000000000001010101010101010000000000000000020202020202020201010101010109010407070707070508080b0202020202020606060606060607070a0707070707070303030303030303030808080303030308080808080808080808080808080808`, img`
+            case "level1":return tiles.createTilemap(hex`10000800000000000000000000000000000000000000000000000000000000000000000001010b0101010101000000000000000002020202020202020101010101010c010407070707070508080a020202020202060606060606060707090707070707070303030d0303030303080808030d030308080808080808080808080808080808`, img`
 . . . . . . . . . . . . . . . . 
 . . . . . . . . . . . . . . . . 
 . . . . . . . . . . . . . . . . 
@@ -45,18 +55,18 @@ namespace myTiles {
 . . . . . . . . . . . . . . . . 
 . . . . . . . . . 2 2 2 . . . . 
 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
-`, [myTiles.transparency16,myTiles.tile1,myTiles.tile2,myTiles.tile3,myTiles.tile5,myTiles.tile6,myTiles.tile8,myTiles.tile9,myTiles.tile10,myTiles.tile12,myTiles.tile14,myTiles.tile15], TileScale.Sixteen);
+`, [myTiles.transparency16,myTiles.tile1,myTiles.tile2,myTiles.tile3,myTiles.tile5,myTiles.tile6,myTiles.tile8,myTiles.tile9,myTiles.tile10,myTiles.tile14,myTiles.tile15,myTiles.tile13,myTiles.tile16,myTiles.tile21], TileScale.Sixteen);
             case "level2":
-            case "level2":return tiles.createTilemap(hex`100008000000000000000000000000000000000001010701080101010101010100000000020202020202020202020202010101010505050505050505050505050a02020206060606060404040404040409050505060606060603040404040404090404040606060606060303030606060603030306060606060606060606060606060606`, img`
+            case "level2":return tiles.createTilemap(hex`100008000000000000000000000000000000000001010a0107010101000101010000000002020202020202020c020202010101010505050505050505050505050902020206060606060404040404040408050505060606060d030404040404040804040406060b06060603030306060606030b03060606060b0606060606060606060606`, img`
 . . . . . . . . . . . . . . . . 
 . . . . . . . . . . . . . . . . 
 2 2 2 2 2 2 2 2 2 2 2 2 . . . . 
 . . . . . . . . . . . 2 . 2 2 2 
 2 2 2 2 2 . . . . . . . . . . . 
-. . . . 2 . . . . . . . . . . . 
-. . . . 2 2 . . . 2 2 2 2 . . . 
-. . . . 2 2 2 2 2 2 2 2 2 2 2 2 
-`, [myTiles.transparency16,myTiles.tile1,myTiles.tile2,myTiles.tile3,myTiles.tile8,myTiles.tile9,myTiles.tile10,myTiles.tile12,myTiles.tile13,myTiles.tile14,myTiles.tile15], TileScale.Sixteen);
+2 2 . . . . . . . . . . . . . . 
+2 2 . 2 2 2 . . . 2 2 2 2 . . . 
+2 2 . . . 2 2 2 2 2 2 2 2 2 2 2 
+`, [myTiles.transparency16,myTiles.tile1,myTiles.tile2,myTiles.tile3,myTiles.tile8,myTiles.tile9,myTiles.tile10,myTiles.tile13,myTiles.tile14,myTiles.tile15,myTiles.tile16,myTiles.tile17,myTiles.tile18,sprites.builtin.forestTiles5], TileScale.Sixteen);
         }
         return null;
     })
@@ -88,12 +98,22 @@ namespace myTiles {
             case "tile11":return tile11;
             case "TreasureCl":
             case "tile12":return tile12;
-            case "Tree":
-            case "tile13":return tile13;
             case "Ladder":
             case "tile14":return tile14;
             case "LadderGrass":
             case "tile15":return tile15;
+            case "TreasureOP":
+            case "tile16":return tile16;
+            case "TreeUPW":
+            case "tile13":return tile13;
+            case "TreeDWW":
+            case "tile17":return tile17;
+            case "Lava0":
+            case "tile18":return tile18;
+            case "Lava2":
+            case "tile19":return tile19;
+            case "TreeDW":
+            case "tile21":return tile21;
         }
         return null;
     })
