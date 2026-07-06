@@ -82,10 +82,22 @@
         "tilemapTile": true,
         "displayName": "Tree"
     },
+    "tile14": {
+        "data": "hwQQABAAAAD+///////v/+/////////v/v///////+7v/////////7/MzLzMzMy8//zP//zP/+z//M///M///P/8z//8z//8//zP//zP/+z//M///M//7P/8v//8z//8//zP//zP//zLzMzLzMzLzP7////////+7////////+/v/////////g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "Ladder"
+    },
+    "tile15": {
+        "data": "hwQQABAAAAB3d3d3d+7v/3h3d3d3+f/vd3d3d+f+/+6Hd3d3d5f+/7fMzLzMzMy8d3zHd5zP/+x3fMd3fM///Hd8x3d8z//8d3zHd3zH/+x3fMd3fM//7Hd8t3d8x//8d3zHd/zJ//zLzMzLzMzLzHd3d3d35//+h3d3d3fu+e+Hd3d3d/f//g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "LadderGrass"
+    },
     "level1": {
         "id": "level1",
         "mimeType": "application/mkcd-tilemap",
-        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMDAwMDAwMDAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTAxMDEwYTAxMDQwNzA3MDcwNzA3MDUwODA4MDkwMjAyMDIwMjAyMDIwNjA2MDYwNjA2MDYwNjA3MDcwNzA3MDcwNzA3MDcwNzAzMDMwMzAzMDMwMzAzMDMwMzA4MDgwODAzMDMwMzAzMDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAwMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMjIwMDAwMjIyMjIyMjIyMjIyMjIyMg==",
+        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMDAwMDAwMDAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTAxMDEwOTAxMDQwNzA3MDcwNzA3MDUwODA4MGIwMjAyMDIwMjAyMDIwNjA2MDYwNjA2MDYwNjA3MDcwYTA3MDcwNzA3MDcwNzAzMDMwMzAzMDMwMzAzMDMwMzA4MDgwODAzMDMwMzAzMDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwODA4MDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAwMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMjIwMDAwMjIyMjIyMjIyMjIyMjIyMg==",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile1",
@@ -96,15 +108,16 @@
             "myTiles.tile8",
             "myTiles.tile9",
             "myTiles.tile10",
-            "myTiles.tile11",
-            "myTiles.tile12"
+            "myTiles.tile12",
+            "myTiles.tile14",
+            "myTiles.tile15"
         ],
         "displayName": "level1"
     },
     "level2": {
         "id": "level2",
         "mimeType": "application/mkcd-tilemap",
-        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEwMTA4MDEwOTAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTA1MDUwNTA1MDUwNTA1MDUwNTA1MDUwNTA3MDIwMjAyMDYwNjA2MDYwNjA0MDQwNDA0MDQwNDA0MDUwNTA1MDUwNjA2MDYwNjA2MDMwNDA0MDQwNDA0MDQwNDA0MDQwNDA2MDYwNjA2MDYwNjAzMDMwMzA2MDYwNjA2MDMwMzAzMDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAyMDIyMjIyMjAyMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMjIwMDIwMjIwMjAwMDAwMDIyMjIyMjIyMjIyMg==",
+        "data": "MTAxMDAwMDgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEwMTA3MDEwODAxMDEwMTAxMDEwMTAxMDAwMDAwMDAwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMTAxMDEwMTA1MDUwNTA1MDUwNTA1MDUwNTA1MDUwNTBhMDIwMjAyMDYwNjA2MDYwNjA0MDQwNDA0MDQwNDA0MDkwNTA1MDUwNjA2MDYwNjA2MDMwNDA0MDQwNDA0MDQwOTA0MDQwNDA2MDYwNjA2MDYwNjAzMDMwMzA2MDYwNjA2MDMwMzAzMDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwNjA2MDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMjAyMDIyMjIyMjAyMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMjIwMDIwMjIwMjAwMDAwMDIyMjIyMjIyMjIyMg==",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile1",
@@ -113,9 +126,10 @@
             "myTiles.tile8",
             "myTiles.tile9",
             "myTiles.tile10",
-            "myTiles.tile11",
             "myTiles.tile12",
-            "myTiles.tile13"
+            "myTiles.tile13",
+            "myTiles.tile14",
+            "myTiles.tile15"
         ],
         "displayName": "level2"
     },

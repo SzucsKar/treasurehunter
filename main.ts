@@ -33,7 +33,9 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     HeroJump()
 })
 function HeroJump () {
-    if (Hero.isHittingTile(CollisionDirection.Bottom)) {
+    if (Hero.tileKindAt(TileDirection.Center, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderGrass`)) {
+        Hero.vy = -80
+    } else if (Hero.isHittingTile(CollisionDirection.Bottom)) {
         Hero.vy = -150
         JumpingNow = 1
     } else {
