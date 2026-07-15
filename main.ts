@@ -18,6 +18,11 @@ function initialLevel () {
         Bug.vx = 15
         Bug.ay = 300
     }
+    for (let value of tiles.getTilesByType(assets.tile`BackGrkyFlierStart`)) {
+        Bug = sprites.create(assets.image`Flier`, SpriteKind.Enemy)
+        tiles.placeOnTile(Bug, value)
+        Bug.vx = 15
+    }
 }
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     HeroJump()
@@ -26,17 +31,6 @@ controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
 scene.onHitWall(SpriteKind.Player, function (sprite, location) {
     if (sprite.isHittingTile(CollisionDirection.Bottom)) {
         JumpingNow = 0
-    }
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`Firefield`, function (sprite, location) {
-    tileLeft = location.x - 8
-    tileRight = location.x + 8
-    // Csak akkor sebez, ha az X tengelyen beljebb van ÉS épp sérülhet a karakter
-    if (Hero.x >= tileLeft + 3 && Hero.x <= tileRight - 3) {
-        Hero.vy = -120
-        // 0.5 másodpercig villog/ég
-        Hero.startEffect(effects.ashes, 500)
-        info.changeLifeBy(-1)
     }
 })
 // 4. TÁRGYAK FELVÉTELE (B GOMB)
@@ -74,7 +68,10 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`TreasureOP`, function (sprite
             music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.InBackground)
             // Az eltelt idő kiszámítása (másodperc alapú finomítással)
             totalSeconds = Math.round(game.runtime() / 1000)
-            game.showLongText("" + totalSeconds + " másodperc alatt", DialogLayout.Bottom)
+            TimeBonus = Math.round(360 / totalSeconds)
+            game.showLongText("" + totalSeconds + " másodperc alatt", DialogLayout.Center)
+            game.showLongText("" + TimeBonus + " idő bónuszt kaptál", DialogLayout.Bottom)
+            info.changeScoreBy(TimeBonus)
         }
     }
 })
@@ -85,6 +82,15 @@ sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Projectile, function (sprite, oth
     sprites.destroy(otherSprite, effects.ashes, 150)
     sprites.destroy(sprite)
     music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.InBackground)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`Firefield0`, function (sprite, location) {
+    // Csak akkor sebez, ha vizszintesen 3 px-re belép és nem ugrik fel legalább 3 px magasra.
+    if (Hero.x >= location.x - 5 && Hero.x <= location.x + 5 && Hero.y >= location.y - 5) {
+        Hero.vy = -120
+        // 0.5 másodpercig villog/ég
+        Hero.startEffect(effects.ashes, 500)
+        info.changeLifeBy(-1)
+    }
 })
 scene.onHitWall(SpriteKind.Enemy, function (sprite, location) {
     if (sprite.isHittingTile(CollisionDirection.Left)) {
@@ -97,9 +103,9 @@ scene.onHitWall(SpriteKind.Enemy, function (sprite, location) {
 // 3. UGRÁS ÉS LÉTRA KEZELÉSE
 function HeroJump () {
     // 1. Megkeressük a létrát a 3 zónában (külön változókba a pontos hely miatt)
-    ladderCenter2 = Hero.tileKindAt(TileDirection.Center, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderGrass`)
-    ladderLeft2 = Hero.tileKindAt(TileDirection.Left, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Left, assets.tile`LadderGrass`)
-    ladderRight2 = Hero.tileKindAt(TileDirection.Right, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Right, assets.tile`LadderGrass`)
+    ladderCenter2 = Hero.tileKindAt(TileDirection.Center, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderGrass`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderTransparent`)
+    ladderLeft2 = Hero.tileKindAt(TileDirection.Left, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Left, assets.tile`LadderGrass`) || Hero.tileKindAt(TileDirection.Left, assets.tile`LadderTransparent`)
+    ladderRight2 = Hero.tileKindAt(TileDirection.Right, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Right, assets.tile`LadderGrass`) || Hero.tileKindAt(TileDirection.Right, assets.tile`LadderTransparent`)
     // 2. Ha bármelyik igaz, akkor létrán vagyunk
     // --- ITT VAN A KERÉSKÉNT KÉRT POZICIONÁLÁS ---
     // Kiszámoljuk, hogy melyik csempe-oszlopban van a létra, és rárakjuk a Hero-t a közepére (8 pixel eltolás)
@@ -125,25 +131,26 @@ function HeroJump () {
     }
 }
 scene.onOverlapTile(SpriteKind.Player, assets.tile`WaterField`, function (sprite, location) {
-    tileLeft = location.x - 8
-    tileRight = location.x + 8
-    tileBottom = location.y + 8
-    // Csak akkor sebez, ha az X tengelyen beljebb van ÉS épp sérülhet a karakter
-    if (Hero.x >= tileLeft + 3 && Hero.x <= tileRight - 3 && Hero.y <= tileBottom - 5) {
+    // Csak akkor sebez, ha vizszintesen 3 px-re belép és nem ugrik fel legalább 3 px magasra.
+    if (Hero.x >= location.x - 5 && Hero.x <= location.x + 5 && Hero.y >= location.y - 5) {
         Hero.vy = -120
         // 0.5 másodpercig villog/ég
-        Hero.startEffect(effects.ashes, 500)
+        Hero.startEffect(effects.bubbles, 500)
         info.changeLifeBy(-1)
     }
 })
 // 6. SZINTEK KÖZÖTTI VÁLTÁS
 function NextLevel (num: number) {
     if (num == 1) {
-        tiles.setCurrentTilemap(tilemap`level1`)
-        goalCountOfTreasure += 12
+        tiles.setCurrentTilemap(tilemap`level5`)
+        goalCountOfTreasure += 10
         initialLevel()
     } else if (num == 2) {
-        tiles.setCurrentTilemap(tilemap`level2`)
+        tiles.setCurrentTilemap(tilemap`level0`)
+        goalCountOfTreasure += 12
+        initialLevel()
+    } else if (num == 3) {
+        tiles.setCurrentTilemap(tilemap`level3`)
         goalCountOfTreasure += 4
         initialLevel()
     } else {
@@ -151,27 +158,6 @@ function NextLevel (num: number) {
         game.gameOver(true)
     }
 }
-controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
-    // 1. Megkeressük a létrát a 3 zónában (középen, balra, jobbra)
-    ladderCenter = Hero.tileKindAt(TileDirection.Bottom, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Bottom, assets.tile`LadderGrass`)
-    ladderLeft = Hero.tileKindAt(TileDirection.Left, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Left, assets.tile`LadderGrass`)
-    ladderRight = Hero.tileKindAt(TileDirection.Right, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Right, assets.tile`LadderGrass`)
-    // 2. Ha bármelyik igaz, akkor lefelé mászunk
-    // Kiszámoljuk a legközelebbi létra oszlopát az alapján, hogy hol érzékeltük
-    if (ladderCenter || ladderLeft || ladderRight) {
-        if (ladderCenter) {
-            ladderCol = Math.floor(Hero.x / 16)
-        } else if (true) {
-            ladderCol = Math.floor((Hero.x - 8) / 16)
-        } else if (ladderRight) {
-            ladderCol = Math.floor((Hero.x + 8) / 16)
-        }
-        // AUTOMATIKUS KÖZÉPRE IGAZÍTÁS: Ráhelyezzük a Hero-t a létra mértani közepére
-        Hero.x = ladderCol * 16 + 8
-        // Elindítjuk lefelé (a pozitív sebesség a MakeCode-ban lefelé mozgat)
-        Hero.vy = 80
-    }
-})
 scene.onOverlapTile(SpriteKind.Player, assets.tile`TreasureCl`, function (sprite, location) {
     currentLevel += 1
     NextLevel(currentLevel)
@@ -181,20 +167,14 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
     sprites.destroy(otherSprite, effects.disintegrate, 200)
     Hero.vy = -120
 })
-let ladderCol = 0
-let ladderRight = false
-let ladderLeft = false
-let ladderCenter = false
-let tileBottom = 0
 let ladderCol2 = 0
 let ladderRight2 = false
 let ladderLeft2 = false
 let ladderCenter2 = false
+let TimeBonus = 0
 let totalSeconds = 0
 let projectile: Sprite = null
 let inHand = 0
-let tileRight = 0
-let tileLeft = 0
 let JumpingNow = 0
 let Bug: Sprite = null
 let Hero: Sprite = null
@@ -204,6 +184,9 @@ let goalCountOfTreasure = 0
 let onLadder = false
 let tileLeft2 = 0
 let tileRight2 = 0
+let tileLeft = 0
+let tileRight = 0
+let tileBottom = 0
 goalCountOfTreasure = 0
 lastVelocity = 1
 currentLevel = 1
