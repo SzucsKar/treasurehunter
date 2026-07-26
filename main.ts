@@ -1,12 +1,39 @@
 namespace SpriteKind {
     export const Finish = SpriteKind.create()
 }
-// 2. SZINT INDÍTÁSA / ÚJRAINDÍTÁSA
-function initialLevel () {
+// SZINTEK KÖZÖTTI VÁLTÁS
+function NextLevel(num: number) {
+    if (num == 1) {
+        game.showLongText("Gyűjtd össze a facsemetéket!", DialogLayout.Bottom)
+        tiles.setCurrentTilemap(tilemap`level5`)
+        goalCountOfTreasure += 10
+        xHero = 73
+        yHero = 54
+        initialLevel(xHero, yHero)
+    } else if (num == 2) {
+        game.showLongText("Ásványokkal kell táplálni a fákat!", DialogLayout.Bottom)
+        tiles.setCurrentTilemap(tilemap`level0`)
+        goalCountOfTreasure += 12
+        xHero = 73
+        yHero = 54
+        initialLevel(xHero, yHero)
+    } else if (num == 3) {
+        tiles.setCurrentTilemap(tilemap`level3`)
+        goalCountOfTreasure += 4
+        xHero = 73
+        yHero = 54
+        initialLevel(xHero, yHero)
+    } else {
+        game.setGameOverEffect(true, effects.confetti)
+        game.gameOver(true)
+    }
+}
+// SZINT INDÍTÁSA
+function initialLevel (xStartPos:number, yStartPos:number) {
     // Megjelenítjük a karaktert
     Hero.setFlag(SpriteFlag.Invisible, false)
     info.setLife(10)
-    Hero.setPosition(73, 54)
+    Hero.setPosition(xStartPos, yStartPos)
     Hero.vy = 0
     Hero.ay = 300
     scene.cameraFollowSprite(Hero)
@@ -27,13 +54,13 @@ function initialLevel () {
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     HeroJump()
 })
-// Földet érés figyelése a Jelenet eseménnyel (Forever helyett)
+// Földetérés figyelése a Jelenet eseménnyel (Forever helyett)
 scene.onHitWall(SpriteKind.Player, function (sprite, location) {
     if (sprite.isHittingTile(CollisionDirection.Bottom)) {
         JumpingNow = 0
     }
 })
-// 4. TÁRGYAK FELVÉTELE (B GOMB)
+// TÁRGYAK FELVÉTELE VAGY LÖVÉS (B GOMB)
 controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
     if (inHand == 0 && Hero.tileKindAt(TileDirection.Center, assets.tile`TreeUPW`)) {
         Hero.setImage(assets.image`MarioWtree`)
@@ -57,7 +84,7 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
         }
     }
 })
-// 5. LÁDA ÉS PONTOZÁS LOGIKÁJA
+// LÁDA ÉS PONTOZÁS LOGIKÁJA
 scene.onOverlapTile(SpriteKind.Player, assets.tile`TreasureOP`, function (sprite, location) {
     if (inHand == 1) {
         inHand = 0
@@ -100,7 +127,7 @@ scene.onHitWall(SpriteKind.Enemy, function (sprite, location) {
         sprite.vx = -15
     }
 })
-// 3. UGRÁS ÉS LÉTRA KEZELÉSE
+// UGRÁS ÉS LÉTRA KEZELÉSE
 function HeroJump () {
     // 1. Megkeressük a létrát a 3 zónában (külön változókba a pontos hely miatt)
     ladderCenter2 = Hero.tileKindAt(TileDirection.Center, assets.tile`Ladder`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderGrass`) || Hero.tileKindAt(TileDirection.Center, assets.tile`LadderTransparent`)
@@ -124,7 +151,7 @@ function HeroJump () {
         Hero.vy = -80
     } else if (Hero.isHittingTile(CollisionDirection.Bottom)) {
         Hero.vy = -150
-        JumpingNow = 1
+        JumpingNow = 0
     } else if (JumpingNow == 0) {
         Hero.vy = -100
         JumpingNow = 1
@@ -139,25 +166,6 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`WaterField`, function (sprite
         info.changeLifeBy(-1)
     }
 })
-// 6. SZINTEK KÖZÖTTI VÁLTÁS
-function NextLevel (num: number) {
-    if (num == 1) {
-        tiles.setCurrentTilemap(tilemap`level5`)
-        goalCountOfTreasure += 10
-        initialLevel()
-    } else if (num == 2) {
-        tiles.setCurrentTilemap(tilemap`level0`)
-        goalCountOfTreasure += 12
-        initialLevel()
-    } else if (num == 3) {
-        tiles.setCurrentTilemap(tilemap`level3`)
-        goalCountOfTreasure += 4
-        initialLevel()
-    } else {
-        game.setGameOverEffect(true, effects.confetti)
-        game.gameOver(true)
-    }
-}
 scene.onOverlapTile(SpriteKind.Player, assets.tile`TreasureCl`, function (sprite, location) {
     currentLevel += 1
     NextLevel(currentLevel)
@@ -166,6 +174,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
     info.changeLifeBy(-1)
     sprites.destroy(otherSprite, effects.disintegrate, 200)
     Hero.vy = -120
+    music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.InBackground)
 })
 let ladderCol2 = 0
 let ladderRight2 = false
@@ -178,6 +187,8 @@ let inHand = 0
 let JumpingNow = 0
 let Bug: Sprite = null
 let Hero: Sprite = null
+let xHero = 0
+let yHero = 0
 let currentLevel = 0
 let lastVelocity = 0
 let goalCountOfTreasure = 0
@@ -198,7 +209,7 @@ Hero = sprites.create(assets.image`Mario`, SpriteKind.Player)
 scene.cameraFollowSprite(Hero)
 // Elrejtjük, amíg a szöveget olvassa a játékos
 Hero.setFlag(SpriteFlag.Invisible, true)
-game.showLongText("Gyűjtsd össze a gyémántokat és a fákat!", DialogLayout.Bottom)
+game.showLongText("A kártevők megtámadták a fákat. Védd meg a növényzetet!", DialogLayout.Center)
 NextLevel(1)
 forever(function () {
     if (Hero.vx > 0) {
