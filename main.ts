@@ -13,9 +13,10 @@ let xHero = 0 //Hero pályaszint kező helyzete
 let totalSeconds = 0
 let TimeBonus = 0
 
-let lastVelocity = 0 //merre néz a Hero: 1-jobbra, -1 - balra
-let inHand = 0 //van valami a Hero kezében: 0 - nincs, 1 - van
-let JumpingNow = 0 //levegőben van a Hero: 0 - nem, 1 - igen
+enum direction {Right,Left}
+let lastVelocity = direction.Right
+let inHand = false
+let JumpingNow = false
 
 let ladderCol2 = 0 //a Hero helyzete a tile(létra)-n belül
 let ladderRight2 = false //a Hero helyzete a tile(létra)-n belül
@@ -33,12 +34,12 @@ Hero.setFlag(SpriteFlag.Invisible, true);
 game.showLongText("A kártevők megtámadták a fákat. Védd meg a növényzetet!", DialogLayout.Center);
 
 // Indul az első pálya
-NextLevel(1);
+m_levels.NextLevel(1)
 
 forever(function (){
     if (Hero.vx > 0) {
-        lastVelocity = 1;
+        lastVelocity = direction.Right;
     } else if (Hero.vx < 0) {
-        lastVelocity = -1;
+        lastVelocity = direction.Left;
     }
 })

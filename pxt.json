@@ -16,7 +16,7 @@
         "m_events.ts",
         "m_levels.ts",
         "m_hero.ts",
-        "m_enemys.ts"
+        "m_enemies.ts"
     ],
     "testFiles": [
         "test.ts"
