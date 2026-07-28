@@ -12,7 +12,11 @@
         "tilemap.g.jres",
         "tilemap.g.ts",
         "images.g.jres",
-        "images.g.ts"
+        "images.g.ts",
+        "m_events.ts",
+        "m_levels.ts",
+        "m_hero.ts",
+        "m_enemys.ts"
     ],
     "testFiles": [
         "test.ts"
