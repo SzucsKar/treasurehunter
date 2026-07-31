@@ -3,19 +3,26 @@ namespace m_levels {
     export function NextLevel(num: number) {
         if (num == 1) {
             game.showLongText("Gyűjtd össze a facsemetéket!", DialogLayout.Bottom)
+            tiles.setCurrentTilemap(tilemap`level8`)
+            goalCountOfTreasure += 12
+            xHero = 73
+            yHero = 54
+            InitialLevel(xHero, yHero)
+        }else if (num == 2) {
+            game.showLongText("Gyűjtd össze a facsemetéket!", DialogLayout.Bottom)
             tiles.setCurrentTilemap(tilemap`level5`)
             goalCountOfTreasure += 10
             xHero = 73
             yHero = 54
             InitialLevel(xHero, yHero)
-        } else if (num == 2) {
+        } else if (num == 3) {
             game.showLongText("Ásványokkal kell táplálni a fákat!", DialogLayout.Bottom)
             tiles.setCurrentTilemap(tilemap`level0`)
             goalCountOfTreasure += 12
             xHero = 73
             yHero = 54
             InitialLevel(xHero, yHero)
-        } else if (num == 3) {
+        } else if (num == 4) {
             tiles.setCurrentTilemap(tilemap`level3`)
             goalCountOfTreasure += 4
             xHero = 73

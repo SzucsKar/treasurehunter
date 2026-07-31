@@ -3,12 +3,13 @@ namespace m_hero {
         if (lightTouch){
             if ( // könnyebb sérülés, csak akkor sebződik, ha vizszintesen 3 px-re belép és nem ugrik fel legalább 3 px magasra
                 Hero.x >= location.x - 5 && Hero.x <= location.x + 5 && Hero.y >= location.y - 5) {
-                Hero.vy = -120;
+                Hero.vy = -100;
                 Hero.startEffect(effect, 500);
                 info.changeLifeBy(-1);
+                music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.InBackground);
             }
         } else { // durva sérülés
-                Hero.vy = -120;
+                Hero.vy = -100;
                 Hero.startEffect(effect, 500);
                 info.changeLifeBy(-1);
                 music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.InBackground);
